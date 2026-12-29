@@ -1,14 +1,15 @@
-// define led according to pin diagram
-int led = 8;
+// The onboard LED is connected to GPIO 8.
+// It is "active low", so it is on when the pin is LOW and off when it is HIGH.
+const int ledPin = 8;
 
 void setup() {
-	// initialize digital pin led as an output
-	pinMode(led, OUTPUT);
+	// Set the LED pin as an output
+	pinMode(ledPin, OUTPUT);
 }
 
 void loop() {
-	digitalWrite(led, HIGH); // turn the LED on
-	delay(1000); // wait for a second
-	digitalWrite(led, LOW); // turn the LED off
-	delay(1000); // wait for a second
+	digitalWrite(ledPin, LOW); // Turn the LED on
+	delay(1000); // Wait for a second
+	digitalWrite(ledPin, HIGH); // Turn the LED off
+	delay(1000); // Wait for a second
 }

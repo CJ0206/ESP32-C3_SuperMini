@@ -18,7 +18,9 @@ void loop() {
     int numNetworks = WiFi.scanNetworks();
     Serial.println("Scan complete");
 
-    if (numNetworks == 0) {
+    if (numNetworks < 0) {
+        Serial.println("Scan failed, trying again");
+    } else if (numNetworks == 0) {
         Serial.println("No networks found");
     } else {
         Serial.printf("%d networks found\n", numNetworks);
@@ -33,6 +35,8 @@ void loop() {
         }
     }
     
+    WiFi.scanDelete(); // Free the memory used by the results
+
     Serial.println(); // Add a blank line for better readability
 
     // Wait before scanning again
